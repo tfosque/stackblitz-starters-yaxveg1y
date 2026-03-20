@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title size="large">
+      <i class="bi bi-envelope me-2"></i>Contacts</ion-title
+    >
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    @for (contact of filteredContacts(); track contact.id) {
+    <ion-item button (click)="selectContact(contact.id)">
+      <ion-label>
+        <h2 [style.fontWeight]="'bold'">{{ contact.name }}</h2>
+        <p>{{ contact.email }}</p>
+        <p>{{ contact.phone }}</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
+
+  @if (selectedContact()) {
+  <ion-card>
+    <ion-card-content>
+      <h2>{{ selectedContact()?.name }}</h2>
+      <p>{{ selectedContact()?.email }}</p>
+      <p>{{ selectedContact()?.phone }}</p>
+    </ion-card-content>
+  </ion-card>
+  }
+
+  <!--   <hr>
+  <app-count></app-count> -->
+
+  <app-chat-box></app-chat-box>
+</ion-content>

@@ -1,0 +1,26 @@
+-- E2E Deploy Vehicles (AppFlow, AppStore, PlayStore)
+-- Testing Ionic Capacitor
+-- CI/CD pipeline tools
+-- Error Catching Globally
+-- Application Interceptor
+-- Authentication
+-- Security
+-- Session Management
+-- Local Storage (Secure) Ios/Android
+-- UX UI Responsive Attention
+-- Environments & Configuration
+-- ts.config
+-- angular.json
+-- env.development, --prod (.ignore for repo)
+-- GCP Secrets
+-- ESLinting
+-- Scaling (Architecture)
+-- Versioning mono repo
+-- Package.json management
+-- Capacitor.conf management
+-- Node versioning management
+-- Xcode and Android Studio Health
+-- Folder structure management
+-- Verfication codes
+-- Face recognition
+-- Standalone configuration best practices

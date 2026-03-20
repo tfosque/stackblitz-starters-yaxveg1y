@@ -1,0 +1,31 @@
+<ion-content>
+<app-search-bar (searchStr)="onSearch($event)"></app-search-bar>
+
+<ion-grid>
+  <ion-row>
+    @for (car of visibleCars; track car.id) {
+    <ion-col size="12" sizeMd="6" sizeLg="4">
+      <ion-item>
+        <ion-label>
+          {{ car.year }} {{ car.make }} {{ car.model }} {{ car.trim }}
+        </ion-label>
+      </ion-item>
+    </ion-col>
+    }
+  </ion-row>
+</ion-grid>
+
+<ion-infinite-scroll
+  threshold="100px"
+  (ionInfinite)="loadMore($event)"
+  [disabled]="allLoaded"
+>
+  <ion-infinite-scroll-content
+    loadingSpinner="bubbles"
+    loadingText="Loading more cars..."
+  >
+  </ion-infinite-scroll-content>
+</ion-infinite-scroll>
+</ion-content>
+<!--   <p>Showing {{ visibleCars.length }} of {{ allCars.length }}</p> -->
+

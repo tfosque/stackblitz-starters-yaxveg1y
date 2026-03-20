@@ -1,0 +1,47 @@
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button (click)="toggleChat()">
+    <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+
+<ion-modal [isOpen]="isOpen" (didDismiss)="isOpen = false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Chat</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="isOpen = false">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <div class="chat-messages">
+        @for (msg of messages(); track msg.id) {
+          <div
+            class="message-row"
+            [class.customer]="msg.sender === 'customer'"
+            [class.agent]="msg.sender === 'agent'"
+          >
+            <div class="message-bubble">
+              {{ msg.text }}
+            </div>
+          </div>
+        }
+      </div>
+    </ion-content>
+
+    <ion-footer>
+      <ion-toolbar>
+        <div class="chat-input">
+          <ion-input
+            [(ngModel)]="messageText"
+            placeholder="Type..."
+          ></ion-input>
+
+          <ion-button (click)="sendMessage()">Send</ion-button>
+        </div>
+      </ion-toolbar>
+    </ion-footer>
+  </ng-template>
+</ion-modal>
